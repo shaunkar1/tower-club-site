@@ -3,6 +3,7 @@
 
 Each page body lives in src/pages/<name>.html and starts with a meta comment:
     <!--meta {"title": "History", "description": "...", "next": "house"} -->
+Add "scripts": ["hub"] to load js/hub.js (the member tools) on that page.
 The shared header, footer and page shell live in src/partials/.
 
     python3 build.py      # writes ./<name>.html for every page
@@ -89,7 +90,8 @@ def asset_version():
 
 
 def build():
-    shell = partial("shell").replace("{{v}}", asset_version())
+    version = asset_version()
+    shell = partial("shell").replace("{{v}}", version)
     header, footer = partial("header"), partial("footer")
     for slug, (label, href) in PAGES.items():
         raw = (SRC / "pages" / href).read_text()
@@ -102,6 +104,7 @@ def build():
             .replace("{{footer}}", footer)
             .replace("{{content}}", body.strip())
             .replace("{{next}}", next_page(meta.get("next")))
+            .replace("{{scripts}}", "".join(f'\n  <script src="js/{name}.js?v={version}"></script>' for name in meta.get("scripts", [])))
             .replace("{{nav}}", nav_links(slug))
             .replace("{{menu}}", menu_links(slug))
             .replace("{{title}}", "Princeton Tower Club" if slug == "index" else f"{title} · Princeton Tower Club")

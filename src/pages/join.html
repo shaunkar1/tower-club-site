@@ -1,4 +1,4 @@
-<!--meta {"title": "Join Tower", "description": "How to join Princeton Tower Club: recruitment and answers to common questions.", "next": "index"} -->
+<!--meta {"title": "Join Tower", "description": "How to join Princeton Tower Club: recruitment and answers to common questions.", "next": "index", "scripts": ["hub"]} -->
     <section class="page-hero">
       <div class="page-hero__media"><img src="images/interiors/dining-windows.jpg" alt="Tables by the tall windows of Tower's dining room" /></div>
       <div class="page-hero__shade"></div>
@@ -113,7 +113,7 @@
             <li><b>02</b>Recruitment dates</li>
           </ol>
         </div>
-        <form class="form-card" data-form data-reveal novalidate>
+        <form class="form-card" data-form data-action="recruit" data-reveal novalidate>
           <h3>Sign me up</h3>
           <label class="field"><input type="text" name="name" required placeholder=" " autocomplete="name" /><span>Full name</span></label>
           <label class="field"><input type="text" name="netid" required placeholder=" " /><span>NetID</span></label>
@@ -124,11 +124,35 @@
             </select>
             <span>Class year</span>
           </label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="form-error" aria-live="polite"></p>
           <button type="submit" class="btn btn--blue magnetic"><span>Keep me posted</span></button>
           <div class="form-done" aria-live="polite">
             <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27 l7 7 l15 -16" /></svg>
             <p>You’re on the list.<br /><small>We’ll be in touch soon.</small></p>
           </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- BICKER MEALS (shown by js/hub.js only when bicker meals are posted on the club sheet) -->
+    <section class="section section--tint" id="bicker-meals" data-bicker-meals hidden>
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow"><span class="num">05</span>Bicker Meals</p>
+            <h2 class="display">Come to <br /><em>a meal.</em></h2>
+          </div>
+          <p class="section-head__aside">Bickering this year? Pick a lunch or dinner at the club and come meet members. Spots are limited.</p>
+        </div>
+        <form class="box hub-form hub-narrow" novalidate>
+          <div class="field-row">
+            <label class="field"><input name="name" required maxlength="100" placeholder=" " autocomplete="name" /><span>Full name</span></label>
+            <label class="field"><input name="netid" required maxlength="20" placeholder=" " autocomplete="off" /><span>NetID</span></label>
+          </div>
+          <label class="field field--select"><select name="id" required><option value="" disabled selected></option></select><span>Meal</span></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn--ink"><span>Save my spot</span></button>
         </form>
       </div>
     </section>

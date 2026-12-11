@@ -258,10 +258,27 @@
         }
       });
       if (!ok) return;
-      // TODO: POST the form data to the club's backend
-      form.classList.add('is-done');
+      const action = form.dataset.action;
+      if (!action) return form.classList.add('is-done');
+      // Save it on the club sheet (js/config.js)
+      const btn = $('button[type="submit"]', form);
+      const err = $('.form-error', form);
+      if (err) err.textContent = '';
+      btn.disabled = true;
+      window.ptcCall(Object.assign({ action }, Object.fromEntries(new FormData(form))))
+        .then(() => form.classList.add('is-done'))
+        .catch((x) => {
+          const why = { 'bad-email': 'Please check your email address.', 'bad-netid': 'Please check your NetID.', 'slow-down': 'Too many tries. Please wait a few minutes.', offline: 'Sign-ups aren’t open yet. Please check back soon.' };
+          if (err) err.textContent = why[x.code] || 'Something went wrong. Please try again in a minute.';
+        })
+        .then(() => (btn.disabled = false));
     });
   });
+  // "Get involved" links pick the right option on the alumni form
+  $$('[data-kind]').forEach((a) => a.addEventListener('click', () => {
+    const sel = $('#mailing-list select[name="kind"]');
+    if (sel) sel.value = a.dataset.kind;
+  }));
 
   /* ---------- FAQ accordion ---------- */
   $$('.faq__item').forEach((item) => {

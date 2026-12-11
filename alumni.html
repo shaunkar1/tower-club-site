@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=954e6b8571" />
+  <link rel="stylesheet" href="css/style.css?v=b424cce2e0" />
   <script>
     // Before first paint: skip the long preloader once this session has seen it
     (function () {
@@ -105,14 +105,14 @@
           <article class="panel" data-reveal>
             <span class="panel__icon">01</span>
             <h3>Alumni Mentorship</h3>
-            <p>Our mentorship program pairs current members with alumni professionals. Interested in mentoring, or being mentored? Reach out to club president Simone Acosta.</p>
-            <a class="link-arrow" href="mailto:sa1665@princeton.edu?subject=Alumni%20Mentorship%20Program">Get involved <span>→</span></a>
+            <p>Our mentorship program pairs current members with alumni professionals. Interested in mentoring? Sign up below and the club president will be in touch.</p>
+            <a class="link-arrow" href="#mailing-list" data-kind="mentorship">Get involved <span>→</span></a>
           </article>
           <article class="panel" data-reveal>
             <span class="panel__icon">02</span>
             <h3>The Newsletter</h3>
             <p>News from the club and updates on our 125th anniversary, sent to the alumni mailing list.</p>
-            <a class="link-arrow" href="#mailing-list">Join the list <span>→</span></a>
+            <a class="link-arrow" href="#mailing-list" data-kind="mailing">Join the list <span>→</span></a>
           </article>
           <article class="panel panel--ink" data-reveal>
             <span class="panel__icon">125</span>
@@ -156,13 +156,24 @@
           <h2 class="display display--light">Update your <br /><em>details.</em></h2>
           <p data-reveal>Let us know how to reach you, and we’ll keep you posted on reunions and our 125th anniversary.</p>
         </div>
-        <form class="form-card" data-form data-reveal novalidate>
+        <form class="form-card" data-form data-action="alumni" data-reveal novalidate>
           <h3>Stay on the list</h3>
+          <label class="field field--select">
+            <select name="kind" required>
+              <option value="mailing" selected>Join the mailing list</option>
+              <option value="update">Update my details</option>
+              <option value="mentorship">Mentor a current member</option>
+            </select>
+            <span>I’d like to</span>
+          </label>
           <div class="field-row">
             <label class="field"><input type="text" name="name" required placeholder=" " autocomplete="name" /><span>Full name</span></label>
             <label class="field"><input type="text" name="class" required placeholder=" " inputmode="numeric" /><span>Class year</span></label>
           </div>
           <label class="field"><input type="email" name="email" required placeholder=" " autocomplete="email" /><span>Email</span></label>
+          <label class="field"><textarea name="details" maxlength="1000" placeholder=" "></textarea><span>Anything else? Work, city, what you could mentor in (optional)</span></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="form-error" aria-live="polite"></p>
           <button type="submit" class="btn btn--blue magnetic"><span>Keep me posted</span></button>
           <div class="form-done" aria-live="polite">
             <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27 l7 7 l15 -16" /></svg>
@@ -211,6 +222,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=954e6b8571"></script>
+  <script src="js/config.js?v=b424cce2e0"></script>
+  <script src="js/main.js?v=b424cce2e0"></script>
 </body>
 </html>
