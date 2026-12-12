@@ -864,7 +864,7 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
   .dash { grid-template-columns: 1fr; }
   .people { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav__links { display: none; }
   .nav__toggle { display: block; }
 }
