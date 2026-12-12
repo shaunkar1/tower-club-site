@@ -30,7 +30,7 @@
   };
   const PAGE_LABELS = {
     'index.html': 'Home', 'history.html': 'History', '125.html': '125 Years', 'house.html': 'The House',
-    'leadership.html': 'Leadership', 'faceboard.html': 'Faceboard', 'alumni.html': 'Alumni', 'members.html': 'Members', 'join.html': 'Join Tower',
+    'dining.html': 'Dining', 'leadership.html': 'Leadership', 'members.html': 'Members', 'join.html': 'Join Tower',
   };
   const fileOf = (path) => path.split('/').pop() || 'index.html';
 

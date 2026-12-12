@@ -24,12 +24,12 @@ PAGES = {
     "house": ("The House", "house.html"),
     "dining": ("Dining", "dining.html"),
     "leadership": ("Leadership", "leadership.html"),
-    "faceboard": ("Faceboard", "faceboard.html"),
-    "alumni": ("Alumni", "alumni.html"),
+    # "faceboard": ("Faceboard", "faceboard.html"),  # hidden for now
+    # "alumni": ("Alumni", "alumni.html"),  # hidden for now
     "members": ("Members", "members.html"),
     "join": ("Join Tower", "join.html"),
 }
-NAV = ["history", "125", "house", "dining", "leadership", "faceboard", "alumni", "members"]
+NAV = ["history", "125", "house", "dining", "leadership", "members"]
 
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 

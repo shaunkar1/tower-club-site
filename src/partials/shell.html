@@ -24,6 +24,8 @@
         if (q === 'exit') { localStorage.removeItem('ptc-motion'); localStorage.removeItem('ptc-motion-preview'); }
         else if (q) { localStorage.setItem('ptc-motion-preview', '1'); localStorage.setItem('ptc-motion', q); }
         var m = localStorage.getItem('ptc-motion') || 'calm';
+        // The 125 page always gets the full animations (unless someone is trying out versions)
+        if (/\/125(\.html)?$/.test(location.pathname) && !localStorage.getItem('ptc-motion-preview')) m = 'full';
         if (m === 'signature' || m === 'calm' || m === 'still') {
           d.setAttribute('data-motion', m);
           d.classList.add('m-quiet');

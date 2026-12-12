@@ -410,6 +410,9 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 .life__item--club img { object-position: center 70%; }
 .life__item--dinner img { object-position: 30% center; }
 .life__item--party img { object-position: center 35%; }
+.welcome__photo { margin: clamp(48px, 6vw, 88px) 0 0; border-radius: 14px; overflow: hidden; aspect-ratio: 2 / 1; background: var(--ink); }
+.welcome__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+@media (max-width: 600px) { .welcome__photo { aspect-ratio: 3 / 2; } }
 .life__credit { margin-top: 20px; font-size: 15px; color: rgba(11,26,46,.65); }
 .life__credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -672,7 +675,7 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 .anniv-hero__stage { position: absolute; inset: 0; display: grid; place-items: center; }
 .anniv-hero__num {
   font-family: var(--serif); font-weight: 500; font-size: clamp(200px, 40vw, 620px); line-height: .8; letter-spacing: -0.05em;
-  background: url(../images/tower-wide.jpg) center 45% / cover;
+  background: url(../images/tower-wiki.jpg) center 60% / cover;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-text-stroke: 1px rgba(236, 213, 159, .55);
   transform-origin: 50% 52%;
@@ -864,7 +867,7 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
   .dash { grid-template-columns: 1fr; }
   .people { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 1040px) {
+@media (max-width: 960px) {
   .nav__links { display: none; }
   .nav__toggle { display: block; }
 }
