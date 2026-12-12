@@ -4,6 +4,12 @@ window.PTC_API = 'https://script.google.com/macros/s/AKfycbyAMSl60qxgeXPk5h_k-1d
 window.PTC_CAS = 'https://fed.princeton.edu/cas';
 window.PTC_SERVICE = 'https://www.princetontowerclub.com/members.html';
 
+// Member tool links on the Members page. Leave one empty to show "Coming soon".
+window.PTC_LINKS = {
+  rooms: 'https://docs.google.com/spreadsheets/d/1On4-r9Um-UhiSEJDnWR8I8hOHkRhj5fDPd1vHi1AHiA/edit?gid=696387069#gid=696387069', // the room reservation Google Sheet (shown inside the page)
+  partyGuests: '', // the party guest list form
+};
+
 // Sends one request to the member tools server. Plain text, so the browser skips a CORS preflight.
 window.ptcCall = function (body) {
   if (!window.PTC_API) return Promise.reject(Object.assign(new Error('offline'), { code: 'offline' }));

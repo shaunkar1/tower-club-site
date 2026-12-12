@@ -5,25 +5,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Members · Princeton Tower Club</title>
-  <meta name="description" content="The Tower Club members' hub: meal sign-ups, guests, room bookings, events and the True Blue Grill menu." />
+  <meta name="description" content="The Tower Club members' hub: sign in with your NetID for the club calendar, room reservations and party guest lists." />
   <meta name="theme-color" content="#0b1a2e" />
   <link rel="icon" href="images/ptc-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=e40edaf053" />
+  <link rel="stylesheet" href="css/style.css?v=f1746487bf" />
   <script>
     // Before first paint: skip the long preloader once this session has seen it
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
       try { if (sessionStorage.getItem('ptc-visited')) d.classList.add('is-returning'); } catch (e) {}
-      // Motion versions under review: ?motion=signature|calm|still picks one (it sticks), ?motion=full goes back, ?motion=exit hides the picker
+      // Motion: Calm for everyone. ?motion=full|signature|calm|still tries another version (it sticks and shows a picker); ?motion=exit goes back to Calm
       try {
         var q = new URLSearchParams(location.search).get('motion');
         if (q === 'exit') { localStorage.removeItem('ptc-motion'); localStorage.removeItem('ptc-motion-preview'); }
-        else if (q) { localStorage.setItem('ptc-motion-preview', '1'); q === 'full' ? localStorage.removeItem('ptc-motion') : localStorage.setItem('ptc-motion', q); }
-        var m = localStorage.getItem('ptc-motion');
+        else if (q) { localStorage.setItem('ptc-motion-preview', '1'); localStorage.setItem('ptc-motion', q); }
+        var m = localStorage.getItem('ptc-motion') || 'calm';
         if (m === 'signature' || m === 'calm' || m === 'still') {
           d.setAttribute('data-motion', m);
           d.classList.add('m-quiet');
@@ -92,19 +92,19 @@
 
 
   <main id="top">
-<!-- The menu is transcribed from the True Blue Grill board. Member tools and events come from the club sheet (js/hub.js). -->
+<!-- Members' hub. js/hub.js handles NetID sign-in and fills the tools and the calendar.
+         Tool links live in js/config.js; the calendar is data/calendar.json, made by tools/calendar.py. -->
     <section class="page-hero page-hero--short">
       <div class="page-hero__pattern"></div>
       <div class="page-hero__giant" aria-hidden="true">Home</div>
       <div class="container">
         <p class="eyebrow eyebrow--light" data-fade><span class="num">07</span>Members’ Hub</p>
-        <h1 class="page-hero__title rise">Welcome <br /><em>home.</em></h1>
+        <h1 class="page-hero__title rise" data-hub-title>Welcome <br /><em>home.</em></h1>
         <div class="page-hero__row">
           <div data-fade>
-            <p class="page-hero__lede"><span data-greeting>Hello</span>, Tower. Here’s everything you need for day-to-day life at the club.</p>
+            <p class="page-hero__lede" data-hub-lede><span data-greeting>Hello</span>, Tower. Sign in with your NetID for the club calendar, room bookings and party guest lists.</p>
             <div class="signin" data-hub-hero>
               <button type="button" class="btn btn--light" data-hub-signin><span>Sign in with NetID</span></button>
-              <small>Meals, rooms and events need a member sign-in.</small>
             </div>
           </div>
           <p class="page-hero__aside" data-fade>Members only<br />13 Prospect Avenue</p>
@@ -112,7 +112,7 @@
       </div>
     </section>
 
-    <!-- MEMBER TOOLS (filled in by js/hub.js) -->
+    <!-- MEMBER TOOLS -->
     <section class="section" id="hub">
       <div class="container">
         <div class="section-head section-head--split">
@@ -120,164 +120,46 @@
             <p class="eyebrow" data-reveal><span class="num">01</span>Member Tools</p>
             <h2 class="display">Your <br /><em>Tower.</em></h2>
           </div>
-          <p class="section-head__aside" data-reveal>Sign up for meals, bring guests, book a room, RSVP to events and put friends on party lists.</p>
+          <p class="section-head__aside" data-reveal>Everything you need at the club, in one place. More tools are on the way.</p>
         </div>
         <div class="hub" data-hub>
           <div class="box hub__gate" data-hub-gate>
             <div>
               <h3>Sign in to get started</h3>
-              <p>Use your Princeton NetID. Only Tower members can sign in, and your meals, guests and bookings are kept private to you and the officers who run them.</p>
+              <p>Use your Princeton NetID. Only Tower members can sign in.</p>
               <button type="button" class="btn btn--ink" data-hub-signin><span>Sign in with NetID</span></button>
               <p class="hub__msg" data-hub-msg aria-live="polite"></p>
             </div>
-            <form class="hub__staff" data-hub-staff novalidate>
-              <h4>Club staff</h4>
-              <p>Meal checkers and house staff without a NetID: sign in with the access code an officer gave you.</p>
-              <label class="field"><input name="name" required placeholder=" " autocomplete="name" /><span>Your name</span></label>
-              <label class="field"><input name="code" type="password" required placeholder=" " autocomplete="current-password" /><span>Access code</span></label>
-              <button class="btn btn--blue" type="submit"><span>Staff sign in</span></button>
-            </form>
+            <ul class="hub__inside">
+              <li>Club calendar</li>
+              <li>Room reservations</li>
+              <li>Party guest list</li>
+              <li>Meal check-in <small>Soon</small></li>
+            </ul>
           </div>
-          <div class="hub__app" data-hub-app hidden>
-            <div class="tabs hub__tabs" role="tablist" aria-label="Member tools" data-hub-tabs></div>
-            <div data-hub-panel aria-live="polite"></div>
-          </div>
+          <div class="hub__app" data-hub-app hidden></div>
         </div>
       </div>
     </section>
 
-    <!-- QUICK LINKS -->
-    <section class="section" id="member-tools">
+    <!-- CLUB CALENDAR (members only) -->
+    <section class="section section--tint" id="calendar" data-cal hidden>
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow" data-reveal><span class="num">02</span>Quick Links</p>
-            <h2 class="display">Quick <br /><em>links.</em></h2>
+            <p class="eyebrow"><span class="num">02</span>Club Calendar</p>
+            <h2 class="display">What’s <br /><em>on.</em></h2>
           </div>
-          <p class="section-head__aside" data-reveal>The things members reach for most often.</p>
+          <p class="section-head__aside">Every event on the club calendar, this year and last. Pick a month to look back.</p>
         </div>
-        <div class="tiles">
-          <a class="tile" href="#menu" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9" /></svg></span>
-            <h3>The Menu</h3><p>True Blue Grill &amp; nightly specials</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#hub" data-hub-tab="meals" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 8v6M14 11h6" /></svg></span>
-            <h3>Meals &amp; Guests</h3><p>Sign up for lunch or dinner, bring a friend</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#calendar" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg></span>
-            <h3>Club Calendar</h3><p>Events and formals</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#hub" data-hub-tab="events" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg></span>
-            <h3>Events &amp; IMs</h3><p>RSVPs, intramurals &amp; party lists</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#hub" data-hub-tab="rooms" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6" /></svg></span>
-            <h3>Room Reservations</h3><p>Book a room in the house</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#hub" data-hub-tab="family" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" /><circle cx="16" cy="9" r="2.5" /><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c3 0 7 1.5 7 4.5" /></svg></span>
-            <h3>Family &amp; Professors</h3><p>Request a meal for special guests</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#member-tools" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /></svg></span>
-            <h3>House Rules</h3><p>Policies &amp; the constitution</p><span class="tile__arrow">↗</span>
-          </a>
-          <a class="tile" href="#hub" data-hub-tab="ask" data-reveal>
-            <span class="tile__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" /></svg></span>
-            <h3>Report an Issue</h3><p>Something broken? Tell us</p><span class="tile__arrow">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU (from the True Blue Grill board) -->
-    <section class="section section--dark grill-section" id="menu">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow" data-reveal><span class="num">03</span>The Menu</p>
-            <h2 class="display">True Blue <br /><em>Grill.</em></h2>
+        <div class="box cal">
+          <div class="cal__bar">
+            <button type="button" class="cal__step" data-cal-step="-1" aria-label="Previous month">←</button>
+            <h3 class="cal__title" data-cal-title aria-live="polite"></h3>
+            <button type="button" class="cal__step" data-cal-step="1" aria-label="Next month">→</button>
           </div>
-          <p class="section-head__aside" data-reveal>Everything on the grill menu is made to order, and you can change any of it. Just ask.</p>
-        </div>
-
-        <div class="mealtimes" data-reveal>
-          <div class="mealtimes__item"><span>Monday – Thursday</span><b>Breakfast, lunch &amp; dinner</b></div>
-          <div class="mealtimes__item"><span>Friday – Sunday</span><b>Brunch &amp; dinner</b></div>
-          <div class="mealtimes__item mealtimes__item--special"><span>Every night</span><b>5 dinner specials</b><small>Always with vegan and vegetarian options</small></div>
-        </div>
-
-        <div class="grill" data-reveal>
-          <div class="grill__group grill__group--sandwiches">
-            <h3 class="grill__cat">Sandwiches</h3>
-            <ul class="grill__list">
-              <li><b>The Bistro</b><span>Swiss, bacon, lettuce, tomato, remoulade, fries</span></li>
-              <li><b>The California</b><span>Lettuce, tomato, onion, avocado, mayo</span></li>
-              <li><b>The Chipotle</b><span>Jack cheese, chipotle BBQ, pico de gallo, tortilla strips</span></li>
-              <li><b>The Ciao</b><span>Mozzarella, pesto, tomato jam</span></li>
-              <li><b>The Nacho</b><span>Pico de gallo, cheddar, avocado, lettuce, tomato, Cholula ranch, tortilla strips</span></li>
-              <li><b>The Roadhouse</b><span>Cheddar, bacon, BBQ, lettuce, tomato, frizzled onion</span></li>
-              <li><b>The T.S.S.</b><span>Jack cheese, lettuce, tomato, pickle, frizzled onion, TSS sauce</span></li>
-              <li><b>The Mockingburger</b><span>Breaded vegan patty, pico de gallo, sriracha mayo</span></li>
-            </ul>
-          </div>
-          <div class="grill__group grill__group--specialty">
-            <h3 class="grill__cat">Specialty Items</h3>
-            <ul class="grill__list grill__list--split">
-              <li><b>Tower Classic</b><span>Cheddar, American, lettuce, tomato, onion, pickle, TSS sauce</span></li>
-              <li><b>Chicken Finger BLT</b><span>Bacon, lettuce, tomato, buffalo mayo, ciabatta</span></li>
-              <li><b>Hometown Burger</b><span>Pork roll, egg, American cheese, ketchup, fries</span></li>
-              <li><b>Hummus &amp; Pita</b><span>Served with hot sauce</span></li>
-              <li><b>Hummus Nachos</b><span>Avocado, pico de gallo, TSS sauce, tortilla chips</span></li>
-              <li><b>The Big Blue</b><span>Pesto mayo, provolone, ciabatta, caramelized onion</span></li>
-              <li><b>The Buddha</b><span>Egg, cheese, breakfast meat</span></li>
-              <li><b>The Furstenburger</b><span>Brie, bacon onion jam</span></li>
-              <li><b>The TBA</b><span>Turkey, bacon, avocado, cheddar, pepper jack, chipotle mayo, wheat wrap</span></li>
-              <li><b>The Tower Club</b><span>Turkey, lettuce, tomato, bacon, mayo</span></li>
-              <li><b>The Millennial</b><span>Sourdough toast, avocado, fried egg, everything bagel spice</span></li>
-              <li><b>Cajun Chicken Salad</b><span>Lettuce, tomato, shredded cheese, Cajun spice, remoulade</span></li>
-              <li><b>True Blue-a-Dilla</b><span>Shredded cheese, pico de gallo, frizzled onion, Cholula ranch</span></li>
-              <li><b>Salmon Sushi Bowl <em>Dinner</em></b><span>Salmon, rice, cucumber, curry yogurt sauce</span></li>
-            </ul>
-          </div>
-          <div class="grill__group grill__group--bowls">
-            <h3 class="grill__cat">Tower Bowls <small>Lunch</small></h3>
-            <ul class="grill__list">
-              <li><b>Queenie Bowl</b><span>Açaí, strawberry, blueberry, banana, raspberry, granola</span></li>
-              <li><b>Burrito Bowl</b><span>Rice, avocado, pico de gallo, cheese, black beans, Cholula ranch</span></li>
-              <li><b>Maui Wowie Bowl</b><span>Rice, cucumber, avocado</span></li>
-              <li><b>Mediterranean Bowl</b><span>Rice, roasted pepper, cucumber, feta, tzatziki sauce</span></li>
-            </ul>
-            <h3 class="grill__cat grill__cat--pies">Tower Bar Pies <small>Tue – Thu</small></h3>
-            <ul class="grill__list">
-              <li><b>Always available</b><span>Cheese, pepperoni, sausage, broccoli, mushroom</span></li>
-              <li><b>Daily specials</b><span>Pizza specials change every day</span></li>
-              <li><b>Gluten-free &amp; vegan</b><span>Options available</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CALENDAR + NOTICES -->
-    <section class="section section--tint" id="calendar">
-      <div class="container">
-        <div class="dash dash--even">
-          <div class="box" data-reveal>
-              <div class="box__head"><h3>Upcoming</h3><span data-events-label>Club calendar</span></div>
-              <ul class="agenda" data-events>
-                <li class="agenda__empty"><h4>Loading…</h4></li>
-              </ul>
-          </div>
-          <div class="box" data-reveal>
-              <div class="box__head"><h3>Notices</h3><span>From the officers</span></div>
-              <div class="notice"><span class="notice__dot"></span><div><h4>125th anniversary</h4><p>Celebration plans are coming soon. Have an idea? Talk to the Social VP.</p></div></div>
-              <div class="notice"><span class="notice__dot"></span><div><h4>Guest meals</h4><p>Sign up under Meals above. One spot covers you and a guest, and your weekly guest allowance shows there too.</p></div></div>
-              <div class="notice"><span class="notice__dot"></span><div><h4>Lost &amp; found</h4><p>Unclaimed items go to donation at the end of the month.</p></div></div>
-          </div>
+          <div class="cal__months" data-cal-months role="tablist" aria-label="Months"></div>
+          <ol class="cal__days" data-cal-list></ol>
         </div>
       </div>
     </section>
@@ -286,7 +168,7 @@
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow" data-reveal><span class="num">04</span>Need Something?</p>
+            <p class="eyebrow" data-reveal><span class="num">03</span>Need Something?</p>
             <h2 class="display">Ask an <br /><em>officer.</em></h2>
           </div>
           <p class="section-head__aside" data-reveal>Each officer looks after a part of club life. Find the right person on the leadership page, or email the manager about the house.</p>
@@ -347,8 +229,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/config.js?v=e40edaf053"></script>
-  <script src="js/main.js?v=e40edaf053"></script>
-  <script src="js/hub.js?v=e40edaf053"></script>
+  <script src="js/config.js?v=f1746487bf"></script>
+  <script src="js/main.js?v=f1746487bf"></script>
+  <script src="js/hub.js?v=f1746487bf"></script>
 </body>
 </html>

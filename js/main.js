@@ -614,7 +614,7 @@
     });
   }
 
-  /* ---------- Motion version picker (only while reviewing versions) ---------- */
+  /* ---------- Motion version picker (only after opening a ?motion= link) ---------- */
   let previewing = false;
   try { previewing = localStorage.getItem('ptc-motion-preview') === '1'; } catch (e) {}
   if (previewing) {
@@ -622,7 +622,7 @@
     picker.className = 'mpick';
     picker.setAttribute('role', 'group');
     picker.setAttribute('aria-label', 'Motion version');
-    const opts = [['full', 'Current'], ['signature', 'Signature'], ['calm', 'Calm'], ['still', 'Still']];
+    const opts = [['calm', 'Calm'], ['full', 'Original'], ['signature', 'Signature'], ['still', 'Still']];
     picker.innerHTML = '<span class="mpick__label">Motion</span>'
       + opts.map(([v, label]) => `<button type="button" data-v="${v}" aria-pressed="${v === LEVEL}">${label}</button>`).join('')
       + '<button type="button" class="mpick__x" data-v="exit" aria-label="Close the version picker">×</button>';

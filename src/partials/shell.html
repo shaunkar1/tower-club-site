@@ -18,12 +18,12 @@
       var d = document.documentElement;
       d.classList.add('js');
       try { if (sessionStorage.getItem('ptc-visited')) d.classList.add('is-returning'); } catch (e) {}
-      // Motion versions under review: ?motion=signature|calm|still picks one (it sticks), ?motion=full goes back, ?motion=exit hides the picker
+      // Motion: Calm for everyone. ?motion=full|signature|calm|still tries another version (it sticks and shows a picker); ?motion=exit goes back to Calm
       try {
         var q = new URLSearchParams(location.search).get('motion');
         if (q === 'exit') { localStorage.removeItem('ptc-motion'); localStorage.removeItem('ptc-motion-preview'); }
-        else if (q) { localStorage.setItem('ptc-motion-preview', '1'); q === 'full' ? localStorage.removeItem('ptc-motion') : localStorage.setItem('ptc-motion', q); }
-        var m = localStorage.getItem('ptc-motion');
+        else if (q) { localStorage.setItem('ptc-motion-preview', '1'); localStorage.setItem('ptc-motion', q); }
+        var m = localStorage.getItem('ptc-motion') || 'calm';
         if (m === 'signature' || m === 'calm' || m === 'still') {
           d.setAttribute('data-motion', m);
           d.classList.add('m-quiet');
