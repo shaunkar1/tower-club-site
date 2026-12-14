@@ -591,6 +591,7 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 
 /* ---------- Roster ---------- */
 .roster { list-style: none; border-top: 1px solid var(--line); counter-reset: r; }
+.roster > li[id] { scroll-margin-top: 120px; } /* officer links (leadership.html#first-last) land below the menu bar */
 .roster li {
   position: relative; display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 24px;
   padding: 22px 8px; border-bottom: 1px solid var(--line); overflow: hidden; isolation: isolate;

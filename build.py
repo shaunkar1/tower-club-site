@@ -115,6 +115,34 @@ def with_officer_photos(html):
     return AVATAR_RE.sub(swap, html)
 
 
+LI_RE = re.compile(r'<li data-reveal>(<span class="roster__idx">.*?</li>)', re.S)
+
+
+def officers_for_search(html):
+    # Leadership page: each officer gets an anchor (leadership.html#first-last), their name on their photo,
+    # and a schema.org Person entry so Google can connect a search for their name with this page
+    people = []
+
+    def tag(m):
+        li = m.group(1)
+        name = re.search(r'class="roster__name">(.*?)</span>', li).group(1).strip()
+        role = re.search(r'class="roster__role">(.*?)</span>', li).group(1).strip()
+        slug = re.search(r'data-photo="([^"]+)"', li).group(1)
+        img = re.search(r'<img src="(images/officers/[^"]+)"', li)
+        person = {"@type": "Person", "name": name, "jobTitle": role, "url": f"{SITE}leadership.html#{slug}",
+                  "memberOf": {"@id": f"{SITE}#club"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "Princeton University"}}
+        if img:
+            person["image"] = SITE + img.group(1)
+            li = li.replace(f'<img src="{img.group(1)}" alt=""', f'<img src="{img.group(1)}" alt="{name}"', 1)
+        people.append(person)
+        return f'<li id="{slug}" data-reveal>{li}'
+
+    html = LI_RE.sub(tag, html)
+    graph = [{"@type": "Organization", "@id": f"{SITE}#club", "name": "Princeton Tower Club", "url": SITE}, *people]
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    return html.replace("</head>", f'  <script type="application/ld+json">\n{ld}\n  </script>\n</head>', 1)
+
+
 def asset_version():
     # Changes whenever the CSS or JS changes, so browsers fetch fresh copies instead of stale cached ones
     digest = hashlib.sha1()
@@ -148,7 +176,10 @@ def build():
             .replace("{{slug}}", slug)
             .replace("{{label}}", label)
         )
-        (ROOT / href).write_text(with_officer_photos(page))
+        page = with_officer_photos(page)
+        if slug == "leadership":
+            page = officers_for_search(page)
+        (ROOT / href).write_text(page)
         print(f"built {href}")
     # Sitemap and robots.txt so search engines find every page
     urls = "".join(f"  <url><loc>{SITE if s == 'index' else SITE + h}</loc></url>\n" for s, (_, h) in PAGES.items())
