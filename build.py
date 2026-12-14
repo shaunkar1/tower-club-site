@@ -141,7 +141,7 @@ def build():
             .replace("{{scripts}}", "".join(f'\n  <script src="js/{name}.js?v={version}"></script>' for name in meta.get("scripts", [])))
             .replace("{{nav}}", nav_links(slug))
             .replace("{{menu}}", menu_links(slug))
-            .replace("{{title}}", "Princeton Tower Club" if slug == "index" else f"{title} · Princeton Tower Club")
+            .replace("{{title}}", "Princeton Tower Club · Eating Club at Princeton University" if slug == "index" else f"{title} · Princeton Tower Club")
             .replace("{{description}}", meta.get("description", "Princeton Tower Club, 13 Prospect Avenue. Est. 1902."))
             .replace("{{url}}", SITE if slug == "index" else SITE + href)
             .replace("{{schema}}", SCHEMA if slug == "index" else "")
