@@ -410,6 +410,11 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 .life__item--club img { object-position: center 70%; }
 .life__item--dinner img { object-position: 30% center; }
 .life__item--party img { object-position: center 35%; }
+.life__item--huddle img { object-position: center 30%; }
+.life__item--friends img { object-position: center 30%; }
+.life__item--heart img { object-position: center 70%; }
+.life__item--lift img { object-position: 55% center; }
+.life__item--jerseys img { object-position: 60% center; }
 .welcome__photo { margin: clamp(48px, 6vw, 88px) 0 0; border-radius: 14px; overflow: hidden; aspect-ratio: 2 / 1; background: var(--ink); }
 .welcome__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
 @media (max-width: 600px) { .welcome__photo { aspect-ratio: 3 / 2; } }
@@ -537,10 +542,35 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 
 /* ---------- Horizontal photo strip ---------- */
 .strip { overflow: hidden; padding: 20px 0; }
-.strip__row { display: flex; gap: 20px; padding: 0 var(--gutter); width: max-content; will-change: transform; }
-.strip figure { width: clamp(280px, 34vw, 520px); aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; flex: none; }
-.strip figure:nth-child(even) { aspect-ratio: 3 / 4; width: clamp(220px, 24vw, 380px); margin-top: 60px; }
+.strip__row { display: flex; align-items: flex-start; gap: 20px; padding: 0 var(--gutter); width: max-content; will-change: transform; }
+.strip figure { width: clamp(300px, 40vw, 620px); aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; flex: none; }
+.strip figure:nth-child(even) { width: clamp(260px, 32vw, 500px); margin-top: 60px; }
 .strip figure img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Follow us (home) ---------- */
+.socials__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.social-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 30px 30px 32px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); transition: background .4s, color .4s, border-color .4s, transform .5s var(--ease); }
+.social-card svg { width: 30px; height: 30px; margin-bottom: 22px; color: var(--blue); transition: color .4s; }
+.social-card__where { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--blue); transition: color .4s; }
+.social-card__handle { font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; overflow-wrap: anywhere; }
+.social-card__what { font-size: 15px; color: rgba(11,26,46,.6); transition: color .4s; }
+.social-card i { position: absolute; top: 26px; right: 28px; font-style: normal; font-size: 18px; transition: transform .4s var(--ease); }
+.social-card:hover, .social-card:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-4px); }
+.social-card:hover svg, .social-card:focus-visible svg, .social-card:hover .social-card__where, .social-card:focus-visible .social-card__where { color: var(--sky); }
+.social-card:hover .social-card__what, .social-card:focus-visible .social-card__what { color: rgba(245,241,233,.7); }
+.social-card:hover i, .social-card:focus-visible i { transform: translate(3px, -3px); }
+.social-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 900px) { .socials__grid { grid-template-columns: 1fr; gap: 10px; } .social-card { padding: 24px; } .social-card svg { margin-bottom: 14px; } }
+
+/* ---------- Taste of Tower (Dining) ---------- */
+.page-hero__media--food img { object-position: center 72%; }
+.taste { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.taste__item { display: block; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--paper); }
+.taste__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.taste__item:hover img, .taste__item:focus-visible img { transform: scale(1.05); }
+.taste__item:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.taste__more { margin-top: 36px; text-align: center; }
+@media (max-width: 900px) { .taste { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
 /* ---------- Roster ---------- */
 .roster { list-style: none; border-top: 1px solid var(--line); counter-reset: r; }
@@ -565,6 +595,38 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 }
 .roster__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .roster li:hover .roster__avatar { transform: scale(1.12); box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--gold); }
+/* Click an officer's row or name to open their bio */
+.roster li:has(.roster__bio) { cursor: pointer; }
+button.roster__who { background: none; border: 0; text-align: left; cursor: pointer; }
+.roster__bio { grid-column: 2 / -1; font-size: 15px; line-height: 1.55; color: rgba(11,26,46,.7); max-width: 70ch; }
+button.roster__who:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 4px; }
+button.roster__who .roster__name { text-decoration: underline 1px transparent; text-underline-offset: 8px; transition: text-decoration-color .4s; }
+.roster li:hover button.roster__who .roster__name, button.roster__who:focus-visible .roster__name { text-decoration-color: var(--gold); }
+
+.bio { margin: auto; border: 0; padding: 0; background: transparent; color: var(--ink); width: min(560px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: visible; }
+.bio::backdrop { background: rgba(11,26,46,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.bio__card { position: relative; max-height: calc(100dvh - 32px); overflow-y: auto; background: var(--paper); border-top: 3px solid var(--gold); border-radius: 18px; padding: 44px 40px 40px; box-shadow: 0 30px 80px rgba(11,26,46,.35); }
+.bio__avatar {
+  width: 96px; height: 96px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; margin-bottom: 22px;
+  font-family: var(--serif); font-size: 34px; color: var(--ink); background: linear-gradient(140deg, var(--sky), #7fa6c4);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold);
+}
+.bio__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.bio__role { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+.bio__name { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 44px); line-height: 1.05; margin-bottom: 18px; }
+.bio__text { font-size: 17px; line-height: 1.6; color: rgba(11,26,46,.8); }
+.bio__close {
+  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: none; font-size: 24px; line-height: 1; cursor: pointer; transition: background .3s, color .3s;
+}
+.bio__close:hover, .bio__close:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.bio[open] .bio__card { animation: bio-in .45s var(--ease); }
+.bio[open]::backdrop { animation: bio-fade .3s ease; }
+@keyframes bio-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes bio-fade { from { opacity: 0; } }
+html.reduced .bio[open] .bio__card, html.reduced .bio[open]::backdrop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bio[open] .bio__card, .bio[open]::backdrop { animation: none; } }
+@media (max-width: 600px) { .bio__card { padding: 40px 24px 28px; } .bio__avatar { width: 80px; height: 80px; font-size: 28px; } }
 
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .person { border: 1px solid var(--line-light); border-radius: 18px; padding: 34px 30px; display: flex; flex-direction: column; gap: 10px; transition: background .5s, transform .6s var(--ease); }
@@ -632,6 +694,11 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 .band__bg { position: absolute; inset: 0; opacity: .2; }
 .band__bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
 .band__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 30%, rgba(11,26,46,.6)); }
+/* Bands with a group photo: show the people in colour, darker behind the text */
+.band--photo .band__bg { opacity: 1; }
+.band--photo .band__bg img { filter: none; }
+.band--photo .band__bg::after { background: linear-gradient(90deg, rgba(11,26,46,.92) 0%, rgba(11,26,46,.78) 38%, rgba(11,26,46,.35) 75%, rgba(11,26,46,.25)); }
+@media (max-width: 900px) { .band--photo .band__bg::after { background: rgba(11,26,46,.78); } }
 .band__grid { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
 .band__copy > p:not(.eyebrow) { margin-top: 26px; max-width: 480px; color: rgba(245,241,233,.78); }
 .steps { list-style: none; margin-top: 44px; max-width: 480px; border-top: 1px solid var(--line-light); }
@@ -669,13 +736,13 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 /* ---------- 125 page ---------- */
 .anniv-hero { position: relative; height: 100vh; overflow: hidden; background: var(--ink); color: var(--paper); }
 .anniv-hero__photo { position: absolute; inset: 0; }
-.anniv-hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+.anniv-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 75%; }
 .anniv-hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,46,.35), rgba(11,26,46,.6)); }
 .anniv-hero__glow { position: absolute; inset: 0; background: radial-gradient(50% 50% at 50% 55%, rgba(201,165,96,.28), transparent 70%); opacity: 0; }
 .anniv-hero__stage { position: absolute; inset: 0; display: grid; place-items: center; }
 .anniv-hero__num {
   font-family: var(--serif); font-weight: 500; font-size: clamp(200px, 40vw, 620px); line-height: .8; letter-spacing: -0.05em;
-  background: url(../images/tower-wiki.jpg) center 60% / cover;
+  background: url(../images/life/club-photo.jpg) center 75% / cover;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   -webkit-text-stroke: 1px rgba(236, 213, 159, .55);
   transform-origin: 50% 52%;
@@ -815,7 +882,7 @@ body.is-ready .page-hero__media img { transform: scale(1.04); }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--ink); color: var(--paper); padding-top: clamp(80px, 10vw, 130px); overflow: hidden; }
-.footer__grid { display: grid; grid-template-columns: 1.6fr 1.2fr 0.8fr 0.8fr; gap: 40px; }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1.1fr 0.7fr 1.1fr; gap: 40px; }
 .footer h4 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--sky); font-weight: 500; margin-bottom: 16px; }
 .footer__h4-gap { margin-top: 28px; }
 .footer p { color: rgba(245,241,233,.75); font-size: 15px; line-height: 1.9; }
@@ -1304,6 +1371,15 @@ a.tool:hover .tool__go span { transform: translateX(3px); }
 .rooms .box__head { flex-wrap: wrap; align-items: center; }
 .rooms__frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
 .rooms__frame iframe { display: block; width: 100%; height: min(72vh, 680px); border: 0; }
+.hub-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.hub-forms:empty { display: none; }
+.hub-form .box__head { flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.hub-form__text { font-size: 15px; color: rgba(11,26,46,.66); margin-bottom: 20px; }
+.hub-form__frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+.hub-form__frame iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; }
+.hub-form__note { margin-top: 14px; font-size: 14px; color: rgba(11,26,46,.66); }
+.hub-form__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .hub-forms { grid-template-columns: 1fr; } }
 
 .cal { padding: 0; overflow: hidden; }
 .cal__bar { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 12px; padding: clamp(20px, 3vw, 30px) clamp(20px, 3vw, 38px) 14px; }

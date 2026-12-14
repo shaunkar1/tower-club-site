@@ -8,6 +8,8 @@ window.PTC_SERVICE = 'https://www.princetontowerclub.com/members.html';
 window.PTC_LINKS = {
   rooms: 'https://docs.google.com/spreadsheets/d/1On4-r9Um-UhiSEJDnWR8I8hOHkRhj5fDPd1vHi1AHiA/edit?gid=696387069#gid=696387069', // the room reservation Google Sheet (shown inside the page)
   partyGuests: '', // the party guest list form
+  suggestions: 'https://docs.google.com/forms/d/e/1FAIpQLSfWC3YFpqmk7q8jUs4UCfVXgGmA7YVl2mbNgFGsu8_ZrzQT1Q/viewform', // the suggestions box (Google Form, shown inside the page)
+  techRequests: 'https://docs.google.com/forms/d/e/1FAIpQLSdcy_1en_Up_WgVWptRLF2vNbhpdrrlpigH3jfbDnVocHSNsQ/viewform', // the tech requests form (Google Form, shown inside the page)
 };
 
 // Sends one request to the member tools server. Plain text, so the browser skips a CORS preflight.

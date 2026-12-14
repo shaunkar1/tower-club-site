@@ -133,6 +133,21 @@
       const gid = /[#&?]gid=(\d+)/.exec(url);
       return { open: url, embed: `https://docs.google.com/spreadsheets/d/${m[1]}/edit?rm=minimal${gid ? '&gid=' + gid[1] + '#gid=' + gid[1] : ''}` };
     }
+    // A Google Form link, plus the address that shows it inside the page
+    function form(url) {
+      const m = /docs\.google\.com\/forms\/d\/e\/([\w-]+)/.exec(url || '');
+      return m ? { open: `https://docs.google.com/forms/d/e/${m[1]}/viewform`, embed: `https://docs.google.com/forms/d/e/${m[1]}/viewform?embedded=true` } : null;
+    }
+    function formBox(id, title, text, url, note) {
+      const f = form(url);
+      if (!f) return '';
+      return `<div class="box hub-form" id="${id}">
+        <div class="box__head"><h3>${title}</h3><a class="link-arrow" href="${esc(f.open)}" target="_blank" rel="noopener">Open in Google Forms <span>↗</span></a></div>
+        <p class="hub-form__text">${text}</p>
+        <div class="hub-form__frame"><iframe src="${esc(f.embed)}" title="${title} form" loading="lazy"></iframe></div>
+        ${note ? `<p class="hub-form__note">${note}</p>` : ''}
+      </div>`;
+    }
     function card(o) {
       const inner = `<span class="tool__icon"><svg viewBox="0 0 24 24">${ICON[o.icon]}</svg></span>
         <h3>${o.title}</h3><p>${o.text}</p>`;
@@ -151,7 +166,11 @@
       ${rooms && rooms.embed ? `<div class="box rooms" id="rooms">
         <div class="box__head"><h3>Room reservations</h3><a class="link-arrow" href="${esc(rooms.open)}" target="_blank" rel="noopener">Open in Google Sheets <span>↗</span></a></div>
         <div class="rooms__frame"><iframe src="${esc(rooms.embed)}" title="Room reservation sheet" loading="lazy"></iframe></div>
-      </div>` : ''}`;
+      </div>` : ''}
+      <div class="hub-forms">
+        ${formBox('suggestions', 'Suggestions box', 'Ideas for events, food or the house? Tell the officers.', links.suggestions)}
+        ${formBox('tech', 'Tech requests', 'Something broken on the website or a tool you’d like? Send it to the Technology Chair.', links.techRequests, `This form needs a Google sign-in. If it won’t load here, <a href="${esc(links.techRequests)}" target="_blank" rel="noopener">open it in Google Forms</a>.`)}
+      </div>`;
     }
 
     function paint() {

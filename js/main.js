@@ -348,6 +348,30 @@
     });
   });
 
+  /* ---------- Officer bios: click a name (or its row) to open a pop-up ---------- */
+  const bioBox = $('dialog.bio');
+  if (bioBox && typeof bioBox.showModal === 'function') {
+    $$('.roster li').forEach((li) => {
+      const bio = $('.roster__bio', li);
+      if (!bio) return;
+      li.addEventListener('click', () => {
+        $('.bio__avatar', bioBox).innerHTML = $('.roster__avatar', li).innerHTML;
+        $('.bio__role', bioBox).textContent = $('.roster__role', li).textContent;
+        $('.bio__name', bioBox).textContent = $('.roster__name', li).textContent;
+        $('.bio__text', bioBox).textContent = bio.textContent;
+        bioBox.showModal();
+        if (lenis) lenis.stop();
+      });
+    });
+    $('.bio__close', bioBox).addEventListener('click', () => bioBox.close());
+    // A click on the dimmed backdrop lands on the dialog itself, not the card
+    bioBox.addEventListener('click', (e) => { if (e.target === bioBox) bioBox.close(); });
+    bioBox.addEventListener('close', () => { if (lenis) lenis.start(); });
+  } else {
+    // Old browsers without <dialog>: show the bios under each name instead
+    $$('.roster__bio').forEach((b) => (b.hidden = false));
+  }
+
   /* ---------- Tabs (members' menu) ---------- */
   $$('[data-tabs]').forEach((root) => {
     const list = $('.tabs', root);

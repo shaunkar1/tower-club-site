@@ -21,7 +21,7 @@ PAGES = {
     "index": ("Home", "index.html"),
     "history": ("History", "history.html"),
     "125": ("125 Years", "125.html"),
-    "house": ("The House", "house.html"),
+    # "house": ("The House", "house.html"),  # hidden for now
     "dining": ("Dining", "dining.html"),
     "leadership": ("Leadership", "leadership.html"),
     # "faceboard": ("Faceboard", "faceboard.html"),  # hidden for now
@@ -29,7 +29,7 @@ PAGES = {
     "members": ("Members", "members.html"),
     "join": ("Join Tower", "join.html"),
 }
-NAV = ["history", "125", "house", "dining", "leadership", "members"]
+NAV = ["history", "125", "dining", "leadership", "members"]
 
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 

@@ -5,13 +5,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dining · Princeton Tower Club</title>
-  <meta name="description" content="Dining at Princeton Tower Club: dinner specials every night, and a made-to-order menu where you can order whatever you want." />
+  <meta name="description" content="Dining at Princeton Tower Club: dinner specials every night, and a made-to-order menu where you can order whatever you please." />
   <meta name="theme-color" content="#0b1a2e" />
   <link rel="icon" href="images/ptc-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=8756f33e22" />
+  <link rel="stylesheet" href="css/style.css?v=9d1a4823ba" />
   <script>
     // Before first paint: skip the long preloader once this session has seen it
     (function () {
@@ -62,7 +62,6 @@
     <nav class="nav__links" aria-label="Primary">
       <a href="history.html" data-scramble>History</a>
       <a href="125.html" data-scramble>125 Years<i class="nav__dot" aria-hidden="true"></i></a>
-      <a href="house.html" data-scramble>The House</a>
       <a href="dining.html" class="is-active" aria-current="page" data-scramble>Dining</a>
       <a href="leadership.html" data-scramble>Leadership</a>
       <a href="members.html" data-scramble>Members</a>
@@ -77,11 +76,10 @@
     <a href="index.html"><i>01</i>Home</a>
     <a href="history.html"><i>02</i>History</a>
     <a href="125.html"><i>03</i>125 Years</a>
-    <a href="house.html"><i>04</i>The House</a>
-    <a href="dining.html" class="is-active"><i>05</i>Dining</a>
-    <a href="leadership.html"><i>06</i>Leadership</a>
-    <a href="members.html"><i>07</i>Members</a>
-    <a href="join.html"><i>08</i>Join Tower</a>
+    <a href="dining.html" class="is-active"><i>04</i>Dining</a>
+    <a href="leadership.html"><i>05</i>Leadership</a>
+    <a href="members.html"><i>06</i>Members</a>
+    <a href="join.html"><i>07</i>Join Tower</a>
       </nav>
       <div class="menu__foot">
         <span>13 Prospect Avenue · Princeton, NJ</span>
@@ -94,13 +92,13 @@
   <main id="top">
 <!-- The menu is transcribed from the True Blue Grill board. -->
     <section class="page-hero">
-      <div class="page-hero__media"><img src="images/interiors/dining-windows.jpg" alt="Tables by the tall windows of Tower's dining room" /></div>
+      <div class="page-hero__media page-hero__media--food"><img src="images/food/flatbreads.jpg" alt="Flatbreads on blue plates in Tower's kitchen" /></div>
       <div class="page-hero__shade"></div>
       <div class="container">
         <p class="eyebrow eyebrow--light" data-fade><span class="num">04</span>Dining</p>
         <h1 class="page-hero__title rise">Made to <br /><em>order.</em></h1>
         <div class="page-hero__row">
-          <p class="page-hero__lede" data-fade>There are specials every night for dinner, and we have a made-to-order menu where you can order whatever you want.</p>
+          <p class="page-hero__lede" data-fade>There are specials every night for dinner, and we have a made-to-order menu where you can order whatever you please.</p>
         </div>
       </div>
     </section>
@@ -173,6 +171,26 @@
       </div>
     </section>
 
+    <!-- TASTE OF TOWER: food photos from @tasteoftower on Instagram -->
+    <section class="section section--tint" id="taste">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="num">02</span>Taste of Tower</p>
+            <h2 class="display">Taste of <br /><em>Tower.</em></h2>
+          </div>
+          <p class="section-head__aside" data-reveal>Food from our kitchen. Follow <a href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener">@tasteoftower</a> on Instagram for more.</p>
+        </div>
+        <div class="taste" data-reveal>
+          <a class="taste__item" href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener"><img src="images/food/charcuterie.jpg" alt="A charcuterie board with salami, cheddar, white cheese and carved strawberries" loading="lazy" /></a>
+          <a class="taste__item" href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener"><img src="images/food/meatball-sub.jpg" alt="An open-faced meatball sub with melted cheese, shaved parmesan and parsley" loading="lazy" /></a>
+          <a class="taste__item" href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener"><img src="images/food/macarons.jpg" alt="A tray of green macarons" loading="lazy" /></a>
+          <a class="taste__item" href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener"><img src="images/food/flatbreads.jpg" alt="Flatbreads with caramelized onion, prosciutto, goat cheese and balsamic on blue plates" loading="lazy" /></a>
+        </div>
+        <p class="taste__more" data-reveal><a class="btn btn--ink magnetic" href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener"><span>Follow @tasteoftower</span></a></p>
+      </div>
+    </section>
+
   <a class="next-page" href="leadership.html">
     <span class="next-page__eyebrow">Next page</span>
     <span class="next-page__title"><span>Leadership</span><span class="next-page__arrow" aria-hidden="true">→</span></span>
@@ -194,11 +212,13 @@
       </div>
       <div>
         <h4>The Club</h4>
-        <p><a href="history.html">History</a><br /><a href="125.html">125 Years</a><br /><a href="house.html">The House</a><br /><a href="dining.html">Dining</a><br /><a href="leadership.html">Leadership</a></p>
+        <p><a href="history.html">History</a><br /><a href="125.html">125 Years</a><br /><a href="dining.html">Dining</a><br /><a href="leadership.html">Leadership</a></p>
       </div>
       <div>
         <h4>Connect</h4>
         <p><a href="join.html">Join Tower</a><br /><a href="members.html">Members</a><br /><a href="http://princetonprospectfoundation.org/donate/" target="_blank" rel="noopener">Donate ↗</a></p>
+        <h4 class="footer__h4-gap">Follow us</h4>
+        <p><a href="https://www.instagram.com/princetontowerclub/" target="_blank" rel="noopener">@princetontowerclub</a> on Instagram<br /><a href="https://www.instagram.com/tasteoftower/" target="_blank" rel="noopener">@tasteoftower</a> on Instagram<br /><a href="https://www.linkedin.com/company/princeton-tower-club/posts/?feedView=all" target="_blank" rel="noopener">Princeton Tower Club</a> on LinkedIn</p>
       </div>
     </div>
     <div class="footer__word" aria-hidden="true"><span>T</span><span>o</span><span>w</span><span>e</span><span>r</span></div>
@@ -212,7 +232,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/config.js?v=8756f33e22"></script>
-  <script src="js/main.js?v=8756f33e22"></script>
+  <script src="js/config.js?v=9d1a4823ba"></script>
+  <script src="js/main.js?v=9d1a4823ba"></script>
 </body>
 </html>
