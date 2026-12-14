@@ -31,6 +31,39 @@ PAGES = {
 }
 NAV = ["history", "125", "dining", "leadership", "members"]
 
+SITE = "https://www.princetontowerclub.com/"
+
+# Home page only: tells Google who the club is and which photo to use for the site
+SCHEMA = """
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.princetontowerclub.com/#club",
+        "name": "Princeton Tower Club",
+        "alternateName": "Tower Club",
+        "url": "https://www.princetontowerclub.com/",
+        "logo": "https://www.princetontowerclub.com/images/icons/logo-512.png",
+        "image": "https://www.princetontowerclub.com/images/share/tower-club-share.jpg",
+        "foundingDate": "1902",
+        "address": { "@type": "PostalAddress", "streetAddress": "13 Prospect Avenue", "addressLocality": "Princeton", "addressRegion": "NJ", "postalCode": "08540", "addressCountry": "US" },
+        "sameAs": ["https://www.instagram.com/princetontowerclub/", "https://www.linkedin.com/company/princeton-tower-club/"]
+      },
+      { "@type": "WebSite", "name": "Princeton Tower Club", "url": "https://www.princetontowerclub.com/", "publisher": { "@id": "https://www.princetontowerclub.com/#club" } },
+      {
+        "@type": "WebPage",
+        "url": "https://www.princetontowerclub.com/",
+        "name": "Princeton Tower Club",
+        "about": { "@id": "https://www.princetontowerclub.com/#club" },
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.princetontowerclub.com/images/share/tower-club-share.jpg", "width": 1200, "height": 630 },
+        "image": ["https://www.princetontowerclub.com/images/share/tower-club-share.jpg", "https://www.princetontowerclub.com/images/share/tower-club-share-4x3.jpg"]
+      }
+    ]
+  }
+  </script>"""
+
 META_RE = re.compile(r"^\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 
 
@@ -110,11 +143,18 @@ def build():
             .replace("{{menu}}", menu_links(slug))
             .replace("{{title}}", "Princeton Tower Club" if slug == "index" else f"{title} · Princeton Tower Club")
             .replace("{{description}}", meta.get("description", "Princeton Tower Club, 13 Prospect Avenue. Est. 1902."))
+            .replace("{{url}}", SITE if slug == "index" else SITE + href)
+            .replace("{{schema}}", SCHEMA if slug == "index" else "")
             .replace("{{slug}}", slug)
             .replace("{{label}}", label)
         )
         (ROOT / href).write_text(with_officer_photos(page))
         print(f"built {href}")
+    # Sitemap and robots.txt so search engines find every page
+    urls = "".join(f"  <url><loc>{SITE if s == 'index' else SITE + h}</loc></url>\n" for s, (_, h) in PAGES.items())
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    # (the old /coming-soon/ copy stays crawlable so Google can see its noindex tag and drop it)
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
 
 
 if __name__ == "__main__":
