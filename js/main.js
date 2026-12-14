@@ -613,6 +613,9 @@
     if (FX.ambient) setInterval(() => layer.dataset.phase === 'night' && !document.hidden && panes[(Math.random() * panes.length) | 0].classList.toggle('is-lit'), 2200);
   });
 
+  /* ---------- Photo strips: fit the screen when they don't slide ---------- */
+  if (!motion || !FX.parallax) $$('.strip').forEach((s) => s.classList.add('strip--fit'));
+
   /* ---------- Photo trail as a still collage (calmer versions and reduced motion) ---------- */
   if (!motion || !FX.setPieces) {
     $$('[data-trail]').forEach((sec) => {
