@@ -108,7 +108,8 @@
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
-  if (motion && FX.lenis && typeof window.Lenis !== 'undefined') {
+  // Mouse and trackpad only: phones scroll natively, and Lenis's touch listeners can block scrolling there
+  if (motion && FX.lenis && finePointer && typeof window.Lenis !== 'undefined') {
     lenis = new Lenis({ lerp: 0.12 });
     lenis.stop();
     lenis.on('scroll', ScrollTrigger.update);
@@ -161,6 +162,8 @@
         .fromTo(count, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out', immediateRender: false })
         .to(loader, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '+=0.35')
         .add(ready, '-=0.8');
+      // Safety net: never leave the page covered and unscrollable if the intro stalls
+      setTimeout(() => { if (!isReady) { loader.remove(); ready(); } }, 7000);
     }
   } else {
     loader && loader.remove();
@@ -874,7 +877,8 @@
     gsap.timeline({ scrollTrigger: { trigger: ah, start: 'top top', end: '+=170%', pin: true, scrub: 1 } })
       .to('.anniv-hero__intro', { opacity: 0, y: -80, duration: 0.25 }, 0)
       .to('.anniv-hero__scroll', { opacity: 0, duration: 0.1 }, 0)
-      .fromTo('.anniv-hero__num', { scale: 5.5 }, { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
+      // Phones start the zoom smaller: a 5.5x photo-filled numeral is too heavy for a phone to draw
+      .fromTo('.anniv-hero__num', { scale: desktop.matches && finePointer ? 5.5 : 3.2 }, { scale: 1, duration: 1, ease: 'power2.inOut' }, 0)
       .to('.anniv-hero__photo', { opacity: 0, duration: 0.45 }, 0.1)
       .to('.anniv-hero__glow', { opacity: 1, duration: 0.5 }, 0.5)
       .fromTo('.anniv-hero__after', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.78);

@@ -765,6 +765,8 @@ html.reduced .bio[open] .bio__card, html.reduced .bio[open]::backdrop { animatio
   transform-origin: 50% 52%;
   filter: drop-shadow(0 30px 60px rgba(0,0,0,.35));
 }
+/* Phones and tablets: no blurred shadow on the giant numerals (blurring them at zoom can stall mobile Safari) */
+@media (max-width: 900px), (pointer: coarse) { .anniv-hero__num { filter: none; } }
 .anniv-hero__intro { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
 .anniv-hero__intro p { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-2); }
 .anniv-hero__intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: .9; margin-top: 18px; }
