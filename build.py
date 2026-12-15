@@ -46,7 +46,7 @@ SCHEMA = """
         "alternateName": "Tower Club",
         "url": "https://www.princetontowerclub.com/",
         "logo": "https://www.princetontowerclub.com/images/icons/logo-512.png",
-        "image": "https://www.princetontowerclub.com/images/share/tower-club-share.jpg",
+        "image": "https://www.princetontowerclub.com/images/share/clubhouse-share.jpg",
         "foundingDate": "1902",
         "address": { "@type": "PostalAddress", "streetAddress": "13 Prospect Avenue", "addressLocality": "Princeton", "addressRegion": "NJ", "postalCode": "08540", "addressCountry": "US" },
         "sameAs": ["https://www.instagram.com/princetontowerclub/", "https://www.linkedin.com/company/princeton-tower-club/"]
@@ -57,8 +57,8 @@ SCHEMA = """
         "url": "https://www.princetontowerclub.com/",
         "name": "Princeton Tower Club",
         "about": { "@id": "https://www.princetontowerclub.com/#club" },
-        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.princetontowerclub.com/images/share/tower-club-share.jpg", "width": 1200, "height": 630 },
-        "image": ["https://www.princetontowerclub.com/images/share/tower-club-share.jpg", "https://www.princetontowerclub.com/images/share/tower-club-share-4x3.jpg"]
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.princetontowerclub.com/images/share/clubhouse-share.jpg", "width": 1200, "height": 630 },
+        "image": ["https://www.princetontowerclub.com/images/share/clubhouse-share.jpg", "https://www.princetontowerclub.com/images/share/clubhouse-share-4x3.jpg"]
       }
     ]
   }
