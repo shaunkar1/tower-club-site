@@ -77,7 +77,7 @@ def nav_links(active):
         label, href = PAGES[slug]
         cls = ' class="is-active" aria-current="page"' if slug == active else ""
         dot = '<i class="nav__dot" aria-hidden="true"></i>' if slug == "125" else ""
-        out.append(f'<a href="{href}"{cls} data-scramble>{label}{dot}</a>')
+        out.append(f'<a href="{href}"{cls}>{label}{dot}</a>')
     return "\n      ".join(out)
 
 

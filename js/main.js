@@ -266,25 +266,6 @@
   });
   document.addEventListener('keydown', (e) => e.key === 'Escape' && closeMenu());
 
-  // Nav labels scramble on hover
-  const GLYPHS = 'abcdefghijklmnopqrstuvwxyz';
-  $$('[data-scramble]').forEach((a) => {
-    const node = [...a.childNodes].find((n) => n.nodeType === 3);
-    if (!node || !motion || !FX.topbar) return;
-    const original = node.textContent;
-    let raf;
-    a.addEventListener('mouseenter', () => {
-      let frame = 0;
-      cancelAnimationFrame(raf);
-      const tick = () => {
-        node.textContent = [...original].map((c, i) => (c === ' ' || i < frame / 2 ? c : GLYPHS[(Math.random() * 26) | 0])).join('');
-        if (++frame <= original.length * 2) raf = requestAnimationFrame(tick);
-        else node.textContent = original;
-      };
-      tick();
-    });
-  });
-
   /* ---------- Clip-path image reveals + footer word ---------- */
   // IntersectionObserver ignores fully clipped elements, so watch each one's parent instead
   const revealIO = new IntersectionObserver((entries) => {
