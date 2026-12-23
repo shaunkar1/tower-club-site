@@ -1400,6 +1400,8 @@ a.tool:hover .tool__go span { transform: translateX(3px); }
 .hub-form__frame iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; }
 .hub-form__note { margin-top: 14px; font-size: 14px; color: rgba(11,26,46,.66); }
 .hub-form__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hub-form--wide { grid-column: 1 / -1; }
+.hub-form--wide .hub-form__frame iframe { height: min(70vh, 560px); }
 @media (max-width: 900px) { .hub-forms { grid-template-columns: 1fr; } }
 
 .cal { padding: 0; overflow: hidden; }

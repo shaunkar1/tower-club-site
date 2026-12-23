@@ -10,6 +10,7 @@ window.PTC_LINKS = {
   partyGuests: '', // the party guest list form
   suggestions: 'https://docs.google.com/forms/d/e/1FAIpQLSfWC3YFpqmk7q8jUs4UCfVXgGmA7YVl2mbNgFGsu8_ZrzQT1Q/viewform', // the suggestions box (Google Form, shown inside the page)
   techRequests: 'https://docs.google.com/forms/d/e/1FAIpQLSdcy_1en_Up_WgVWptRLF2vNbhpdrrlpigH3jfbDnVocHSNsQ/viewform', // the tech requests form (Google Form, shown inside the page)
+  confessions: 'https://docs.google.com/forms/d/e/1FAIpQLSdd9Z1prj5GnUa2g1L35BWerfpPym0x7MS41flgCahGNBppzQ/viewform', // Tower Confessions (Google Form, shown inside the page)
 };
 
 // Sends one request to the member tools server. Plain text, so the browser skips a CORS preflight.

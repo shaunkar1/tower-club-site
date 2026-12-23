@@ -138,10 +138,10 @@
       const m = /docs\.google\.com\/forms\/d\/e\/([\w-]+)/.exec(url || '');
       return m ? { open: `https://docs.google.com/forms/d/e/${m[1]}/viewform`, embed: `https://docs.google.com/forms/d/e/${m[1]}/viewform?embedded=true` } : null;
     }
-    function formBox(id, title, text, url, note) {
+    function formBox(id, title, text, url, note, wide) {
       const f = form(url);
       if (!f) return '';
-      return `<div class="box hub-form" id="${id}">
+      return `<div class="box hub-form${wide ? ' hub-form--wide' : ''}" id="${id}">
         <div class="box__head"><h3>${title}</h3><a class="link-arrow" href="${esc(f.open)}" target="_blank" rel="noopener">Open in Google Forms <span>↗</span></a></div>
         <p class="hub-form__text">${text}</p>
         <div class="hub-form__frame"><iframe src="${esc(f.embed)}" title="${title} form" loading="lazy"></iframe></div>
@@ -170,6 +170,7 @@
       <div class="hub-forms">
         ${formBox('suggestions', 'Suggestions box', 'Ideas for events, food or the house? Tell the officers.', links.suggestions)}
         ${formBox('tech', 'Tech requests', 'Something broken on the website or a tool you’d like? Send it to the Technology Chair.', links.techRequests, `This form needs a Google sign-in. If it won’t load here, <a href="${esc(links.techRequests)}" target="_blank" rel="noopener">open it in Google Forms</a>.`)}
+        ${formBox('confessions', 'Tower Confessions', 'Got a Tower secret? Send it in. The form doesn’t ask for your name or email.', links.confessions, '', true)}
       </div>`;
     }
 
